@@ -4,7 +4,6 @@ from PyQt6.QtWidgets import QApplication, QMainWindow
 
 app = QApplication(sys.argv)
 
-# === QSS стилизация ===
 app.setStyleSheet("""
     QMainWindow {
         background-color: #2b2b2b;
