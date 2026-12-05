@@ -17,6 +17,7 @@ app.setStyleSheet("""
     QPushButton { background-color: #4CAF50; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-size: 13px; }
     QPushButton:hover { background-color: #45a049; }
     QPushButton:pressed { background-color: #3d8b40; }
+    QPushButton:disabled { background-color: #555; color: #999; }
     QRadioButton { color: white; spacing: 8px; }
     QSpinBox { background-color: #1e1e1e; color: white; border: 2px solid #555; border-radius: 4px; padding: 4px; }
     QTextEdit { background-color: #1e1e1e; color: #00ff00; border: 2px solid #555; border-radius: 4px; font-family: 'Consolas', monospace; }
@@ -53,6 +54,8 @@ def update():
         blocked = False
         window.errorLabel.setText("Ошибок нет")
         window.errorLabel.setStyleSheet("color: green;")
+    window.openLidBtn.setEnabled(not lid_open and not blocked)
+    window.closeLidBtn.setEnabled(lid_open)
 
 
 def load_log():
@@ -67,7 +70,6 @@ def load_log():
 
 def add_trash(percent, source):
     global fill
-    # пополнение ТОЛЬКО при открытой крышке и если бак не полон
     if not lid_open or blocked or fill >= 100:
         return
     fill = min(fill + percent, 100)
