@@ -29,6 +29,7 @@ create_tables()
 
 fill = 0
 blocked = False
+lid_open = False
 almost, full = get_settings()
 
 
@@ -36,16 +37,17 @@ def update():
     global blocked
     window.fillBar.setValue(fill)
     status = get_status(fill, almost, full)
-    window.statusLabel.setText("Статус: " + status)
+    lid_text = "открыта" if lid_open else "закрыта"
+    window.statusLabel.setText(f"Статус: {status}, крышка: {lid_text}")
     if fill < almost:
         window.statusLabel.setStyleSheet("color: #4CAF50; font-weight: bold;")
     elif fill < full:
         window.statusLabel.setStyleSheet("color: #FFC107; font-weight: bold;")
     else:
         window.statusLabel.setStyleSheet("color: #F44336; font-weight: bold;")
-    if window.autoModeRadio.isChecked() and fill >= full:
+    if fill >= full:
         blocked = True
-        window.errorLabel.setText("Блокировка: бак заполнен")
+        window.errorLabel.setText("Ошибка: бак заполнен")
         window.errorLabel.setStyleSheet("color: red;")
     else:
         blocked = False
@@ -65,6 +67,9 @@ def load_log():
 
 def add_trash(percent, source):
     global fill
+    # пополнение ТОЛЬКО при открытой крышке и если бак не полон
+    if not lid_open or blocked or fill >= 100:
+        return
     fill = min(fill + percent, 100)
     status = get_status(fill, almost, full)
     mid = add_measurement(fill, status)
@@ -80,21 +85,30 @@ def random_fill():
 
 
 def open_lid():
+    global lid_open
     if blocked:
-        add_event("Ошибка", "Попытка открыть крышку при полном баке", fill, None)
+        add_event("Ошибка", "Попытка открыть крышку - бак заполнен", fill, None)
         load_log()
         return
-    add_trash(random.randint(5, 15), "Крышка открыта")
+    lid_open = True
+    add_event("Управление", "Крышка открыта", fill, None)
+    add_trash(random.randint(5, 15), "Пополнение")
+    update()
+    load_log()
 
 
 def close_lid():
+    global lid_open
+    lid_open = False
     add_event("Управление", "Крышка закрыта", fill, None)
+    update()
     load_log()
 
 
 def reset():
-    global fill
+    global fill, lid_open
     fill = 0
+    lid_open = False
     mid = add_measurement(fill, get_status(fill, almost, full))
     add_event("Опустошение", "Бак опустошен, уровень 0%", fill, mid)
     update()
@@ -119,8 +133,14 @@ def save_settings_click():
     global almost, full
     almost = window.almostSpin.value()
     full = window.fullSpin.value()
+    if almost > full:
+        almost, full = full, almost
+        window.almostSpin.setValue(almost)
+        window.fullSpin.setValue(full)
+        add_event("Настройки", f"Пороги перепутаны - поменяны местами: {almost}% и {full}%", fill, None)
+    else:
+        add_event("Настройки", f"Новые пороги: {almost}% и {full}%", fill, None)
     save_settings(almost, full)
-    add_event("Настройки", f"Новые пороги: {almost}% и {full}%", fill, None)
     update()
     load_log()
 
