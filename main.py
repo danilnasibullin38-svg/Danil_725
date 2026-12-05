@@ -69,13 +69,16 @@ def load_log():
 
 
 def add_trash(percent, source):
-    global fill
+    global fill, lid_open
     if not lid_open or blocked or fill >= 100:
         return
     fill = min(fill + percent, 100)
     status = get_status(fill, almost, full)
     mid = add_measurement(fill, status)
     add_event(source, f"+{percent}%, уровень стал {fill}%", fill, mid)
+    if fill >= full and window.autoModeRadio.isChecked() and lid_open:
+        lid_open = False
+        add_event("Автоматика", "Крышка автоматически закрыта — бак заполнен", fill, None)
     update()
     load_log()
 
@@ -118,9 +121,13 @@ def reset():
 
 
 def on_mode(state):
-    update()
+    global lid_open
     name = "автоматический" if state else "ручной"
     add_event("Режим", f"Включен {name} режим", fill, None)
+    if state and fill >= full and lid_open:
+        lid_open = False
+        add_event("Автоматика", "Крышка автоматически закрыта — бак заполнен", fill, None)
+    update()
     load_log()
 
 
@@ -132,7 +139,7 @@ def load_settings():
 
 
 def save_settings_click():
-    global almost, full
+    global almost, full, lid_open
     almost = window.almostSpin.value()
     full = window.fullSpin.value()
     if almost > full:
@@ -142,6 +149,9 @@ def save_settings_click():
         add_event("Настройки", f"Пороги перепутаны - поменяны местами: {almost}% и {full}%", fill, None)
     else:
         add_event("Настройки", f"Новые пороги: {almost}% и {full}%", fill, None)
+    if fill >= full and window.autoModeRadio.isChecked() and lid_open:
+        lid_open = False
+        add_event("Автоматика", "Крышка автоматически закрыта — бак заполнен", fill, None)
     save_settings(almost, full)
     update()
     load_log()
