@@ -6,15 +6,15 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>812</width>
-    <height>633</height>
+    <width>1138</width>
+    <height>819</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="verticalLayout_3">
+   <layout class="QVBoxLayout" name="verticalLayout_4">
     <item>
      <widget class="QGroupBox" name="groupBoxStatus">
       <property name="maximumSize">
@@ -45,16 +45,65 @@
         </widget>
        </item>
        <item>
-        <widget class="QLabel" name="labelStatusText">
+        <widget class="QLabel" name="statusLabel">
          <property name="text">
-          <string>Статус:</string>
+          <string>Свободен</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="groupBox">
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>200</height>
+       </size>
+      </property>
+      <property name="title">
+       <string>Настройки порогов</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>Порог почти заполнен, %:</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QLabel" name="statusLabel">
+        <widget class="QSpinBox" name="almostSpin">
+         <property name="minimum">
+          <number>0</number>
+         </property>
+         <property name="maximum">
+          <number>100</number>
+         </property>
+         <property name="singleStep">
+          <number>1</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_2">
          <property name="text">
-          <string>Свободен</string>
+          <string>Порог заполнен, %:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="fullSpin">
+         <property name="maximum">
+          <number>100</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="saveSettingsBtn">
+         <property name="text">
+          <string>Сохранить настройки</string>
          </property>
         </widget>
        </item>
@@ -72,25 +121,35 @@
       <property name="title">
        <string>Режим работы</string>
       </property>
-      <layout class="QVBoxLayout" name="verticalLayout_4">
-       <item>
-        <widget class="QRadioButton" name="autoModeRadio">
-         <property name="text">
-          <string>&quot;Автоматический&quot;</string>
-         </property>
-         <property name="autoRepeat">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QRadioButton" name="manualModeRadio">
-         <property name="text">
-          <string>&quot;Ручной&quot;</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
+      <widget class="QRadioButton" name="autoModeRadio">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>29</y>
+         <width>124</width>
+         <height>24</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Автоматический</string>
+       </property>
+       <property name="autoRepeat">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QRadioButton" name="manualModeRadio">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>61</y>
+         <width>73</width>
+         <height>24</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Ручной</string>
+       </property>
+      </widget>
      </widget>
     </item>
     <item>
@@ -108,21 +167,21 @@
        <item>
         <widget class="QPushButton" name="openLidBtn">
          <property name="text">
-          <string>&quot;Открыть крышку&quot;</string>
+          <string>Открыть крышку</string>
          </property>
         </widget>
        </item>
        <item>
         <widget class="QPushButton" name="closeLidBtn">
          <property name="text">
-          <string>&quot;Закрыть крышку&quot;</string>
+          <string>Закрыть крышку</string>
          </property>
         </widget>
        </item>
        <item>
         <widget class="QPushButton" name="resetBtn">
          <property name="text">
-          <string>&quot;Сброс состояния&quot;</string>
+          <string>Сброс состояния</string>
          </property>
         </widget>
        </item>
@@ -178,7 +237,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>812</width>
+     <width>1138</width>
      <height>33</height>
     </rect>
    </property>
